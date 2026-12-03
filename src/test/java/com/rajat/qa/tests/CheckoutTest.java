@@ -5,6 +5,7 @@ import com.rajat.qa.pages.CartPage;
 import com.rajat.qa.pages.CheckoutPage;
 import com.rajat.qa.pages.InventoryPage;
 import com.rajat.qa.pages.Product;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.math.BigDecimal;
@@ -18,12 +19,22 @@ public class CheckoutTest extends AuthenticatedTest {
     private static final String LAST_NAME = "Taylor";
     private static final String POSTAL_CODE = "10001";
 
-    @Test(groups = "regression", description = "TC_UI_006 - Validate mandatory checkout information")
-    public void requiresFirstName() {
-        CheckoutPage checkout = cartWithBackpack().startCheckout();
-        checkout.submitCustomerInformation("", LAST_NAME, POSTAL_CODE);
+    @DataProvider(name = "missingCheckoutFields")
+    public Object[][] missingCheckoutFields() {
+        return new Object[][] {
+                {"", LAST_NAME, POSTAL_CODE, "First Name"},
+                {FIRST_NAME, "", POSTAL_CODE, "Last Name"},
+                {FIRST_NAME, LAST_NAME, "", "Postal Code"}
+        };
+    }
 
-        assertEquals(checkout.getErrorMessage(), "Error: First Name is required");
+    @Test(groups = "regression", dataProvider = "missingCheckoutFields",
+            description = "TC_UI_006 - Validate mandatory checkout information")
+    public void requiresCheckoutField(String firstName, String lastName, String postalCode, String field) {
+        CheckoutPage checkout = cartWithBackpack().startCheckout();
+        checkout.submitCustomerInformation(firstName, lastName, postalCode);
+
+        assertEquals(checkout.getErrorMessage(), "Error: " + field + " is required");
     }
 
     @Test(groups = "regression", description = "TC_UI_007 - Verify checkout order summary and price calculation")
