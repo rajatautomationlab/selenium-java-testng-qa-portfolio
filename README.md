@@ -1,6 +1,14 @@
 # SauceDemo UI Automation
 
-Selenium 4 and TestNG portfolio covering login, inventory, cart, and checkout. The suite runs independent browser sessions with three TestNG workers.
+[![Selenium UI tests](https://github.com/rajatautomationlab/selenium-java-testng-qa-portfolio/actions/workflows/selenium.yml/badge.svg?branch=main)](https://github.com/rajatautomationlab/selenium-java-testng-qa-portfolio/actions/workflows/selenium.yml)
+
+Selenium 4 and TestNG portfolio covering login, inventory, cart, and checkout on SauceDemo. The suite uses Java 17, the Maven Wrapper, and three TestNG workers with an independent browser session per invocation.
+
+- **PR smoke** exercises successful login, add-to-cart, and order completion in Chrome.
+- **Cross-browser regression** runs nine case IDs and 11 invocations per browser in Chrome and Firefox. Checkout validation uses one data row for each required field.
+- **Failure evidence** combines the failed assertion, page URL, and screenshot in Allure. CI retains the HTML report, raw results, and Surefire XML.
+
+[Test strategy and architecture](docs/test-strategy.md) · [Verified Chrome and Firefox run](https://github.com/rajatautomationlab/selenium-java-testng-qa-portfolio/actions/runs/47173724905)
 
 ## Run from Maven
 
@@ -16,6 +24,15 @@ Run the report command even if a test assertion fails. Open `target/allure-repor
 Failed tests show **Page URL** and **Browser screenshot** under their steps in Allure. The original files are also available under `target/failure-artifacts/`. Surefire XML reports are in `target/surefire-reports/`.
 
 Use `./mvnw` on macOS or Linux. Add `-Psmoke` to run only the smoke group, or add `-Dbrowser=firefox` to run locally with Firefox installed.
+
+Settings resolve in order from JVM properties, environment variables, then [config.properties](src/main/resources/config.properties).
+
+| JVM property | Environment variable | Default |
+| --- | --- | --- |
+| `base.url` | `BASE_URL` | `https://www.saucedemo.com` |
+| `browser` | `BROWSER` | `chrome` |
+| `headless` | `HEADLESS` | `false` |
+| `timeout.seconds` | `TIMEOUT_SECONDS` | `10` |
 
 ## GitHub Actions
 
