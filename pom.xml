@@ -15,6 +15,9 @@
     <selenium.version>4.52.0</selenium.version>
     <testng.version>7.12.0</testng.version>
     <surefire.version>3.5.3</surefire.version>
+    <allure.testng.version>3.0.0</allure.testng.version>
+    <allure.maven.version>3.1.0</allure.maven.version>
+    <allure.report.version>3.33.0</allure.report.version>
   </properties>
 
   <dependencies>
@@ -29,6 +32,12 @@
       <version>${testng.version}</version>
       <scope>test</scope>
     </dependency>
+    <dependency>
+      <groupId>io.qameta.allure</groupId>
+      <artifactId>allure-testng</artifactId>
+      <version>${allure.testng.version}</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
@@ -41,6 +50,21 @@
           <suiteXmlFiles>
             <suiteXmlFile>testng.xml</suiteXmlFile>
           </suiteXmlFiles>
+          <systemPropertyVariables>
+            <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>io.qameta.allure</groupId>
+        <artifactId>allure-maven</artifactId>
+        <version>${allure.maven.version}</version>
+        <configuration>
+          <reportVersion>${allure.report.version}</reportVersion>
+          <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
+          <reportDirectory>${project.build.directory}/allure-report</reportDirectory>
+          <installDirectory>${project.build.directory}/allure-runtime</installDirectory>
+          <singleFile>true</singleFile>
         </configuration>
       </plugin>
     </plugins>

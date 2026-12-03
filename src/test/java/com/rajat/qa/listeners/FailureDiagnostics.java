@@ -1,6 +1,8 @@
 package com.rajat.qa.listeners;
 
 import com.rajat.qa.driver.DriverFactory;
+import io.qameta.allure.Allure;
+import io.qameta.allure.AttachmentOptions;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -9,6 +11,7 @@ import org.testng.IInvokedMethodListener;
 import org.testng.ITestResult;
 import org.testng.Reporter;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -37,6 +40,7 @@ public final class FailureDiagnostics implements IInvokedMethodListener {
         try {
             String url = driver.getCurrentUrl();
             Files.writeString(directory.resolve("url.txt"), url + System.lineSeparator());
+            Allure.attachment("Page URL", "text/plain", url, AttachmentOptions.withFileExtension(".txt"));
         } catch (IOException | RuntimeException failure) {
             Reporter.log("Could not capture the failure URL: " + failure, true);
         }
@@ -44,6 +48,8 @@ public final class FailureDiagnostics implements IInvokedMethodListener {
         try {
             byte[] screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.BYTES);
             Files.write(directory.resolve("screenshot.png"), screenshot);
+            Allure.attachment("Browser screenshot", "image/png", new ByteArrayInputStream(screenshot),
+                    AttachmentOptions.withFileExtension(".png"));
         } catch (IOException | RuntimeException failure) {
             Reporter.log("Could not capture the failure screenshot: " + failure, true);
         }
