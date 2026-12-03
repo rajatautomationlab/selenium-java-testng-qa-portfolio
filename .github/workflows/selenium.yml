@@ -1,0 +1,73 @@
+name: Selenium UI tests
+
+on:
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '17 21 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ui:
+    name: ${{ github.event_name == 'pull_request' && 'Smoke' || 'Regression' }} (${{ matrix.browser }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: ${{ fromJSON(github.event_name == 'pull_request' && '["chrome"]' || '["chrome","firefox"]') }}
+    env:
+      BROWSER: ${{ matrix.browser }}
+      HEADLESS: 'true'
+      TEST_SCOPE: ${{ github.event_name == 'pull_request' && 'smoke' || 'regression' }}
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+
+      - name: Run ${{ env.TEST_SCOPE }} tests
+        run: |
+          if [[ "$BROWSER" == chrome ]]; then
+            google-chrome --version
+          else
+            firefox --version
+          fi
+
+          if [[ "$TEST_SCOPE" == smoke ]]; then
+            ./mvnw --batch-mode --no-transfer-progress -Psmoke clean test
+          else
+            ./mvnw --batch-mode --no-transfer-progress clean test
+          fi
+
+      - name: Generate Allure report
+        if: ${{ !cancelled() && hashFiles('target/allure-results/*-result.json') != '' }}
+        run: ./mvnw --batch-mode --no-transfer-progress allure:report
+
+      - name: Upload test reports and failure evidence
+        if: ${{ !cancelled() && hashFiles('target/surefire-reports/TEST-*.xml', 'target/allure-results/*-result.json', 'target/failure-artifacts/**') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: selenium-${{ env.TEST_SCOPE }}-${{ matrix.browser }}-attempt-${{ github.run_attempt }}
+          path: |
+            target/allure-report/index.html
+            target/allure-results/
+            target/surefire-reports/
+            target/failure-artifacts/
+          if-no-files-found: error
+          retention-days: 14

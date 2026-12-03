@@ -15,6 +15,7 @@
     <selenium.version>4.52.0</selenium.version>
     <testng.version>7.12.0</testng.version>
     <surefire.version>3.5.3</surefire.version>
+    <testng.suite>testng.xml</testng.suite>
     <allure.testng.version>3.0.0</allure.testng.version>
     <allure.maven.version>3.1.0</allure.maven.version>
     <allure.report.version>3.33.0</allure.report.version>
@@ -48,7 +49,7 @@
         <version>${surefire.version}</version>
         <configuration>
           <suiteXmlFiles>
-            <suiteXmlFile>testng.xml</suiteXmlFile>
+            <suiteXmlFile>${testng.suite}</suiteXmlFile>
           </suiteXmlFiles>
           <systemPropertyVariables>
             <allure.results.directory>${project.build.directory}/allure-results</allure.results.directory>
@@ -69,4 +70,13 @@
       </plugin>
     </plugins>
   </build>
+
+  <profiles>
+    <profile>
+      <id>smoke</id>
+      <properties>
+        <testng.suite>testng-smoke.xml</testng.suite>
+      </properties>
+    </profile>
+  </profiles>
 </project>
