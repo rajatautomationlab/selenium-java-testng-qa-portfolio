@@ -5,7 +5,7 @@
 Selenium 4 and TestNG portfolio covering login, inventory, cart, and checkout on SauceDemo. The suite uses Java 17, the Maven Wrapper, and three TestNG workers with an independent browser session per invocation.
 
 - **PR smoke** exercises successful login, add-to-cart, and order completion in Chrome.
-- **Cross-browser regression** runs nine case IDs and 11 invocations per browser in Chrome and Firefox. Checkout validation uses one data row for each required field.
+- **Cross-browser regression** covers ten case IDs and 14 invocations per browser. Mandatory login and checkout fields are validated using data-driven tests.
 - **Failure evidence** combines the failed assertion, page URL, and screenshot in Allure. CI retains the HTML report, raw results, and Surefire XML.
 
 [Test strategy and architecture](docs/test-strategy.md) · [Verified Chrome and Firefox run](https://github.com/rajatautomationlab/selenium-java-testng-qa-portfolio/actions/runs/47173724905)

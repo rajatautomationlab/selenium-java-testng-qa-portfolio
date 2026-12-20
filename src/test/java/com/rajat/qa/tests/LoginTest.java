@@ -5,6 +5,7 @@ import com.rajat.qa.pages.InventoryPage;
 import com.rajat.qa.pages.LoginPage;
 import org.testng.Assert;
 import org.testng.annotations.Test;
+import org.testng.annotations.DataProvider;
 
 public class LoginTest extends BaseTest {
 
@@ -32,5 +33,28 @@ public class LoginTest extends BaseTest {
         loginPage.login("locked_out_user", "secret_sauce");
 
         Assert.assertTrue(loginPage.getErrorMessage().contains("this user has been locked out"));
+    }
+
+    @DataProvider(name = "missingLoginFields")
+    public Object[][] missingLoginFields() {
+        return new Object[][] {
+                {"", "secret_sauce", "Epic sadface: Username is required"},
+                {"standard_user", "", "Epic sadface: Password is required"},
+                {"", "", "Epic sadface: Username is required"}
+        };
+    }
+
+    @Test(groups = "regression",
+            dataProvider = "missingLoginFields",
+            description = "TC_UI_010 - Validate mandatory login fields")
+    public void validatesMandatoryLoginFields(
+            String username, String password, String expectedError) {
+
+        LoginPage loginPage = new LoginPage(driver()).open();
+
+        loginPage.login(username, password);
+
+        Assert.assertEquals(loginPage.getErrorMessage(), expectedError,
+                "Mandatory login field validation");
     }
 }
