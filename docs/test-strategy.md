@@ -13,6 +13,7 @@ This suite checks the SauceDemo browser journey from login to order confirmation
 | TC_UI_007 | Item or price changes between cart and checkout, or the subtotal and displayed-tax total are incorrect | Regression |
 | TC_UI_008 | Checkout fails to confirm the order or return the user to inventory | Smoke and regression |
 | TC_UI_009 | A locked-out user receives the wrong login response | Regression |
+| TC_UI_010 | Login accepts missing mandatory credentials or displays incorrect validation messages | Regression, three independent invocations |
 
 The catalogue count and backpack price reflect the public demo's known data. The summary test compares the cart and checkout item data and uses decimal arithmetic to check the subtotal and total against the displayed tax. Scope is browser functional testing. API contracts, independent tax-rate verification, accessibility, and performance are outside this suite.
 
