@@ -19,6 +19,7 @@
     <allure.testng.version>3.0.0</allure.testng.version>
     <allure.maven.version>3.1.0</allure.maven.version>
     <allure.report.version>3.33.0</allure.report.version>
+    <slf4j.version>2.0.16</slf4j.version>
   </properties>
 
   <dependencies>
@@ -37,6 +38,12 @@
       <groupId>io.qameta.allure</groupId>
       <artifactId>allure-testng</artifactId>
       <version>${allure.testng.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.slf4j</groupId>
+      <artifactId>slf4j-simple</artifactId>
+      <version>${slf4j.version}</version>
       <scope>test</scope>
     </dependency>
   </dependencies>
