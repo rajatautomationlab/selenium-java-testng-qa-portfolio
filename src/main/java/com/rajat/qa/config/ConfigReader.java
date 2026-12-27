@@ -36,10 +36,30 @@ public final class ConfigReader {
     }
 
     public static boolean getBoolean(String key) {
-        return Boolean.parseBoolean(get(key));
+        String value = get(key);
+
+        if ("true".equalsIgnoreCase(value)) {
+            return true;
+        }
+
+        if ("false".equalsIgnoreCase(value)) {
+            return false;
+        }
+
+        throw new IllegalArgumentException(
+                "Configuration property '" + key +
+                        "' must be true or false");
     }
 
     public static int getInt(String key) {
-        return Integer.parseInt(get(key));
+        String value = get(key);
+
+        try {
+            return Integer.parseInt(value);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(
+                    "Configuration property '" + key +
+                            "' must be a valid integer", e);
+        }
     }
 }

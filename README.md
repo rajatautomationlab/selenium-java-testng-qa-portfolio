@@ -34,6 +34,20 @@ Settings resolve in order from JVM properties, environment variables, then [conf
 | `headless` | `HEADLESS` | `false` |
 | `timeout.seconds` | `TIMEOUT_SECONDS` | `10` |
 
+### Configuration validation
+
+The framework validates boolean and integer configuration values
+and reports descriptive errors for invalid settings.
+
+Run the four browser-independent configuration tests:
+
+```powershell
+.\mvnw.cmd "-Dtest=ConfigReaderTest" test
+```
+
+The full regression suite includes 14 UI invocations and
+4 framework configuration tests.
+
 ## GitHub Actions
 
 Pull requests to `main` run three smoke scenarios in headless Chrome. The full suite runs in headless Chrome and Firefox every day at 21:17 UTC and can also be triggered from the **Selenium UI tests** workflow in GitHub Actions.
