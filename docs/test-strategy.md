@@ -28,7 +28,7 @@ The catalogue count and backpack price reflect the public demo's known data. The
 
 1. Open the failed browser job in GitHub Actions. Download its artifact ZIP and open `allure-report/index.html`.
 2. Find the case ID and read the assertion and parameters. For `TC_UI_006`, identify which required field that invocation omitted, then compare the screenshot and page URL with the expected checkout validation state.
-3. If the browser failed during setup, start with the job log and Surefire output. A session startup failure can occur before a test has a page to capture.
+3. If a failure occurs during test setup, review the captured screenshot and page URL when browser session is available. If browser initialization itself fails, inspect the job log and Surefire output.
 4. Reproduce with the affected browser and open a fresh report. For example, on Windows:
 
    ```powershell

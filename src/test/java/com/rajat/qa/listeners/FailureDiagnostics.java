@@ -22,7 +22,11 @@ public final class FailureDiagnostics implements IInvokedMethodListener {
 
     @Override
     public void afterInvocation(IInvokedMethod method, ITestResult result) {
-        if (!method.isTestMethod() || result.getStatus() != ITestResult.FAILURE) {
+        boolean isSetupMethod = method.isConfigurationMethod()
+                && method.getTestMethod().isBeforeMethodConfiguration();
+
+        if ((!method.isTestMethod() && !isSetupMethod)
+                || result.getStatus() != ITestResult.FAILURE) {
             return;
         }
 
