@@ -21,7 +21,7 @@ The catalogue count and backpack price reflect the public demo's known data. The
 
 - [Page objects](../src/main/java/com/rajat/qa/pages) hold locators and browser interactions. Tests own the business assertions. Explicit waits target page state, and `data-test` attributes identify controls and product rows.
 - [BaseTest](../src/test/java/com/rajat/qa/base/BaseTest.java) opens and closes a browser per invocation. [DriverFactory](../src/main/java/com/rajat/qa/driver/DriverFactory.java) stores the driver per thread and clears the reference in teardown. Checkout tests prepare their own carts.
-- [TestNG suites](../testng.xml) use three workers. The [smoke suite](../testng-smoke.xml) selects the `smoke` group, so the PR check runs the same test methods as regression.
+- [TestNG suites](../testng.xml) use three workers. The [smoke suite](../testng-smoke.xml) selects the `smoke` and `framework` groups, running three critical UI scenarios and four browser-independent configuration tests during PR validation.
 - [GitHub Actions](../.github/workflows/selenium.yml) runs Chrome smoke for pull requests and the full suite in separate Chrome and Firefox jobs for scheduled or manual runs. Each job retains its own results.
 
 ## Investigate a failure
