@@ -6,14 +6,14 @@ import org.testng.annotations.Test;
 
 public class ConfigReaderTest {
 
-    @Test(groups = "regression")
+    @Test(groups = {"framework", "regression"})
     public void acceptsValidBoolean() {
         withProperty("qa.test.boolean.valid", "TRUE", () ->
                 Assert.assertTrue(
                         ConfigReader.getBoolean("qa.test.boolean.valid")));
     }
 
-    @Test(groups = "regression")
+    @Test(groups = {"framework", "regression"})
     public void rejectsInvalidBoolean() {
         withProperty("qa.test.boolean.invalid", "treu", () -> {
             IllegalArgumentException error = Assert.expectThrows(
@@ -25,14 +25,14 @@ public class ConfigReaderTest {
         });
     }
 
-    @Test(groups = "regression")
+    @Test(groups = {"framework", "regression"})
     public void acceptsValidInteger() {
         withProperty("qa.test.integer.valid", "10", () ->
                 Assert.assertEquals(
                         ConfigReader.getInt("qa.test.integer.valid"), 10));
     }
 
-    @Test(groups = "regression")
+    @Test(groups = {"framework", "regression"})
     public void rejectsInvalidInteger() {
         withProperty("qa.test.integer.invalid", "abc", () -> {
             IllegalArgumentException error = Assert.expectThrows(
