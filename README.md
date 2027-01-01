@@ -2,7 +2,7 @@
 
 [![Selenium UI tests](https://github.com/rajatautomationlab/selenium-java-testng-qa-portfolio/actions/workflows/selenium.yml/badge.svg?branch=main)](https://github.com/rajatautomationlab/selenium-java-testng-qa-portfolio/actions/workflows/selenium.yml)
 
-Selenium 4 and TestNG portfolio covering login, inventory, cart, and checkout on SauceDemo. The suite uses Java 17, the Maven Wrapper, and three TestNG workers with an independent browser session per UI test invocation.
+Selenium 4.55.0 and TestNG portfolio covering login, inventory, cart, and checkout on SauceDemo. The suite uses Java 17, the Maven Wrapper, and three TestNG workers with an independent browser session per UI test invocation.
 
 - **PR quality gate** executes three critical UI smoke scenarios in Chrome and four browser-independent configuration tests.
 - **Cross-browser regression** covers ten UI case IDs, 14 UI invocations and four framework configuration tests per browser job.
@@ -12,7 +12,13 @@ Selenium 4 and TestNG portfolio covering login, inventory, cart, and checkout on
 
 ## Run from Maven
 
-Use JDK 17 or newer and a local Chrome installation. The Maven Wrapper downloads the pinned Maven version on first use.
+Use JDK 17 or newer and a local installation of Chrome or Firefox. Chrome is the default browser. The Maven Wrapper downloads the pinned Maven version on first use.
+
+### Browser compatibility
+
+Browser drivers are managed automatically through Selenium Manager. No machine-specific driver paths or browser versions are hardcoded.
+
+The Selenium dependency version is centrally managed in `pom.xml`. Browser updates may require periodic Selenium dependency upgrades to maintain CDP compatibility.
 
 ```powershell
 .\mvnw.cmd "-Dheadless=true" clean test
