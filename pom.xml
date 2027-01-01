@@ -12,7 +12,7 @@
   <properties>
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <selenium.version>4.52.0</selenium.version>
+    <selenium.version>4.55.0</selenium.version>
     <testng.version>7.12.0</testng.version>
     <surefire.version>3.5.3</surefire.version>
     <testng.suite>testng.xml</testng.suite>
